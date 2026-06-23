@@ -1,0 +1,14 @@
+# Render manifest for deploying the combined Express + Vite app.
+# Update `repo`, `name`, and any placeholders before pushing.
+services:
+  - type: web
+    name: wild-life
+    env: node
+    plan: free
+    repo: https://github.com/YOUR_USERNAME/YOUR_REPO
+    branch: main
+    buildCommand: npm --prefix WildLife install && npm --prefix WildLife run build && npm install
+    startCommand: NODE_ENV=production node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
